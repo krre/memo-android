@@ -2,23 +2,32 @@
 #include "Database.h"
 #include <QSqlQuery>
 
-constexpr auto CurrentVersion = 1;
+#define MIGRATION(ver) \
+    m_migrations.append({ ver, [this] { migration##ver(); } })
 
 Migrater::Migrater(Database* db) : m_db(db) {
-    m_migrations[1] = [this] { migration1(); };
+    MIGRATION(20240306);
 }
 
-void Migrater::run() {
+void Migrater::run() const {
     int dbVersion = version();
+    const int latestVersion = m_migrations.last().version;
 
-    if (dbVersion == CurrentVersion) return;
+    if (dbVersion >= latestVersion) return;
 
-    for (int i = dbVersion + 1; i <= CurrentVersion; ++i) {
-        qInfo() << "Run database migration:" << i;
-        m_migrations[i]();
+    // Backward compatibility
+    if (dbVersion == 1) {
+        setVersion(latestVersion);
+        return;
     }
 
-    setVersion(CurrentVersion);
+    for (const auto& migration: m_migrations) {
+        if (migration.version <= dbVersion) continue;
+
+        qInfo() << "Run database migration:" << migration.version;
+        migration.fn();
+        setVersion(migration.version);
+    }
 }
 
 int Migrater::version() const {
@@ -34,7 +43,7 @@ void Migrater::setVersion(int version) const {
     m_db->exec("UPDATE meta SET version = :version", { { "version", version } });
 }
 
-void Migrater::migration1() const {
+void Migrater::migration20240306() const {
     m_db->exec(R"(
         CREATE TABLE notes(
             id INTEGER PRIMARY KEY AUTOINCREMENT,

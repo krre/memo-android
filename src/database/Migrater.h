@@ -1,19 +1,24 @@
 #pragma once
-#include <QHash>
+#include <QVector>
 
 class Database;
 
 class Migrater {
 public:
     Migrater(Database* db);
-    void run();
+    void run() const;
 
 private:
+    struct Migration {
+        int version;
+        std::function<void()> fn;
+    };
+
     int version() const;
     void setVersion(int version) const;
 
-    void migration1() const; // 06.03.2024
+    void migration20240306() const;
 
     Database* m_db = nullptr;
-    QHash<int, std::function<void()>> m_migrations;
+    QVector<Migration> m_migrations;
 };
