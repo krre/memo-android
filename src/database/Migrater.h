@@ -15,5 +15,5 @@ private:
     void migration1() const; // 06.03.2024
 
     Database* m_db = nullptr;
-    QHash<int, std::function<void()>> migrations;
+    QHash<int, std::function<void()>> m_migrations;
 };
