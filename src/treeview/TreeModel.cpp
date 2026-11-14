@@ -36,7 +36,8 @@ int TreeModel::rowCount(const QModelIndex& parent) const {
     return item(parent)->childCount();
 }
 
-int TreeModel::columnCount(const QModelIndex& parent [[maybe_unused]]) const {
+int TreeModel::columnCount(const QModelIndex& parent) const {
+    Q_UNUSED(parent)
     return 1;
 }
 
@@ -91,14 +92,19 @@ QMimeData* TreeModel::mimeData(const QModelIndexList& indexes) const {
     return mimeData;
 }
 
-bool TreeModel::canDropMimeData(const QMimeData* mimeData, Qt::DropAction action, int row [[maybe_unused]], int column [[maybe_unused]], const QModelIndex& parent [[maybe_unused]]) const {
+bool TreeModel::canDropMimeData(const QMimeData* mimeData, Qt::DropAction action, int row, int column, const QModelIndex& parent) const {
+    Q_UNUSED(row)
+    Q_UNUSED(column)
+    Q_UNUSED(parent)
+
     if (action != Qt::MoveAction) return false;
     if (!mimeData->hasFormat(TreeItemMimeType)) return false;
 
     return true;
 }
 
-bool TreeModel::dropMimeData(const QMimeData* mimeData, Qt::DropAction action, int row, int column [[maybe_unused]], const QModelIndex& parent) {
+bool TreeModel::dropMimeData(const QMimeData* mimeData, Qt::DropAction action, int row, int column, const QModelIndex& parent) {
+    Q_UNUSED(column)
     if (!canDropMimeData(mimeData, action, row, column, parent)) return false;
 
     QByteArray data = mimeData->data(TreeItemMimeType);
