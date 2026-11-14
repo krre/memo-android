@@ -31,7 +31,7 @@
         <translation>Ошибка сети</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>IP address</source>
         <translation>IP адрес</translation>
     </message>
@@ -64,7 +64,7 @@
         <translation>Вы желаете его перезаписать?</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+16"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
@@ -131,7 +131,7 @@
         <translation>Вы желаете удалить заметку?</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+42"/>
         <source>Open</source>
         <translation>Открыть</translation>
     </message>
