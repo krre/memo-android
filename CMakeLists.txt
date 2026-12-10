@@ -35,29 +35,29 @@ qt_add_qml_module(${PROJECT_NAME}
 
     QML_FILES
         qml/Main.qml
+        qml/components/NameDialog.qml
+        qml/components/OkButton.qml
+        qml/main/AboutDialog.qml
         qml/main/NavigationMenu.qml
         qml/main/OptionsMenu.qml
         qml/main/OptionsMenuToolButton.qml
-        qml/main/AboutDialog.qml
-        qml/components/NameDialog.qml
-        qml/components/OkButton.qml
-        qml/pages/database/CreateDatabasePage.qml
-        qml/pages/database/OpenDatabasePage.qml
-        qml/pages/database/ConnectDatabasePage.qml
         qml/pages/NamedPage.qml
+        qml/pages/database/ConnectDatabasePage.qml
+        qml/pages/database/CreateDatabasePage.qml
         qml/pages/database/DatabasePage.qml
-        qml/pages/treeview/NoteTreePage.qml
+        qml/pages/database/OpenDatabasePage.qml
         qml/pages/treeview/NotePage.qml
+        qml/pages/treeview/NoteTreePage.qml
 
     RESOURCES
-        assets/icons/square-plus.svg
         assets/icons/arrow-left.svg
-        assets/icons/menu.svg
-        assets/icons/dots-vertical.svg
-        assets/icons/deselect.svg
-        assets/icons/edit.svg
-        assets/icons/device-floppy.svg
         assets/icons/cancel.svg
+        assets/icons/deselect.svg
+        assets/icons/device-floppy.svg
+        assets/icons/dots-vertical.svg
+        assets/icons/edit.svg
+        assets/icons/menu.svg
+        assets/icons/square-plus.svg
         qtquickcontrols2.conf
 
     SOURCES
