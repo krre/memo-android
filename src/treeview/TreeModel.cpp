@@ -239,9 +239,11 @@ void TreeModel::renameNote(const QModelIndex& index, const QString& title) {
 
 void TreeModel::removeNote(const QModelIndex& index) {
     const auto ids = childIds(item(index));
-    removeRow(index.row(), index.parent());
+    // After row is deleted, parent element will become undefined, so it must be temporarily saved.
+    const QModelIndex parentIndex = index.parent();
+    removeRow(index.row(), parentIndex);
 
-    auto parentItem = item(index.parent());
+    auto parentItem = item(parentIndex);
 
     for (int i = 0; i < parentItem->childCount(); ++i) {
         int id = parentItem->child(i)->id();
