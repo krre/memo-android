@@ -1,15 +1,15 @@
-#include "Migrater.h"
+#include "Migrator.h"
 #include "Database.h"
 #include <QSqlQuery>
 
 #define MIGRATION(ver) \
     m_migrations.append({ ver, [this] { migration##ver(); } })
 
-Migrater::Migrater(Database* db) : m_db(db) {
+Migrator::Migrator(Database* db) : m_db(db) {
     MIGRATION(20240306);
 }
 
-void Migrater::run() const {
+void Migrator::run() const {
     int dbVersion = version();
     const int latestVersion = m_migrations.last().version;
 
@@ -30,7 +30,7 @@ void Migrater::run() const {
     }
 }
 
-int Migrater::version() const {
+int Migrator::version() const {
     if (!m_db->db().tables().contains("meta")) {
         return 0;
     }
@@ -39,11 +39,11 @@ int Migrater::version() const {
     return query.first() ? query.value("version").toInt() : 0;
 }
 
-void Migrater::setVersion(int version) const {
+void Migrator::setVersion(int version) const {
     m_db->exec("UPDATE meta SET version = :version", { { "version", version } });
 }
 
-void Migrater::migration20240306() const {
+void Migrator::migration20240306() const {
     m_db->exec(R"(
         CREATE TABLE notes(
             id INTEGER PRIMARY KEY AUTOINCREMENT,

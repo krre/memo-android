@@ -1,5 +1,5 @@
 #include "Database.h"
-#include "Migrater.h"
+#include "Migrator.h"
 #include <QSqlQuery>
 #include <QSqlRecord>
 #include <QSqlError>
@@ -32,7 +32,7 @@ void Database::open(const QString& name) {
 
     qInfo().noquote() << "Database opened:" << filePath(name);
 
-    Migrater migrater(this);
+    Migrator migrater(this);
     migrater.run();
 
     emit isOpenChanged(true);

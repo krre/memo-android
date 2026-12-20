@@ -63,7 +63,7 @@ qt_add_qml_module(${PROJECT_NAME}
     SOURCES
         src/core/Application.h src/core/Application.cpp
         src/database/Database.h src/database/Database.cpp
-        src/database/Migrater.h src/database/Migrater.cpp
+        src/database/Migrator.h src/database/Migrator.cpp
         src/treeview/TreeItem.cpp src/treeview/TreeItem.h
         src/treeview/TreeModel.cpp src/treeview/TreeModel.h
 )
