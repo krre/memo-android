@@ -32,8 +32,8 @@ void Database::open(const QString& name) {
 
     qInfo().noquote() << "Database opened:" << filePath(name);
 
-    Migrator migrater(this);
-    migrater.run();
+    Migrator migrator(this);
+    migrator.run();
 
     emit isOpenChanged(true);
     setName(normalizeName(name));
