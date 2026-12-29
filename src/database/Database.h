@@ -31,7 +31,7 @@ public:
     Q_INVOKABLE void insertRemoteNote(int id, int parentId, int pos, int depth, const QString& title, const QString& note) const;
     Q_INVOKABLE QVariantMap note(int id) const;
     QList<Note> notes() const;
-    void removeNote(int id) const;
+    void deleteNote(int id) const;
 
     Q_INVOKABLE void updateNoteValue(int id, const QString& name, const QVariant& value) const;
     Q_INVOKABLE QVariant noteValue(int id, const QString& name) const;

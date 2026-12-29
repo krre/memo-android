@@ -251,7 +251,7 @@ void TreeModel::removeNote(const QModelIndex& index) {
     }
 
     for (int id : ids) {
-        m_database->removeNote(id);
+        m_database->deleteNote(id);
     }
 }
 

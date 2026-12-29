@@ -134,7 +134,7 @@ QList<Database::Note> Database::notes() const {
     return result;
 }
 
-void Database::removeNote(int id) const {
+void Database::deleteNote(int id) const {
     exec("DELETE FROM notes WHERE id = :id", { { "id", id } });
 }
 
